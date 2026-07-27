@@ -16,6 +16,10 @@ uint8_t receiverMac[] = {0x7C, 0x87, 0xCE, 0xB5, 0x2F, 0x5B};
 volatile bool blinkLed = false;
 unsigned long ledOffTime = 0;
 
+unsigned long ultimoEnvio = 0; 
+const unsigned long INTERVALO_ENVIO = 5000; // 5 segundos
+const unsigned long INTERVALO_LED_ON = 500; // 0.5 segundos
+
 // =====================================================
 // Callback de envío
 // =====================================================
@@ -112,16 +116,7 @@ void loop()
     {
         blinkLed = false;
 
-        pixels.clear();
-        pixels.show();
-
-        ledOffTime = millis() + 500;
-    }
-
-    if (ledOffTime != 0 && millis() >= ledOffTime)
-    {
-        
-        
+        Serial.println("LED ON");
 
         for (int i = 0; i < NUM_LEDS; i++)
         {
@@ -129,27 +124,38 @@ void loop()
         }
         pixels.show();
 
+        ledOffTime = millis() + INTERVALO_LED_ON;
+
+        Serial.println(ledOffTime);
+    }
+
+    if (ledOffTime != 0 && millis() >= ledOffTime)
+    {
+        Serial.println("LED OFF");
+        Serial.println(ledOffTime);
+
+        pixels.clear();
+        pixels.show();
+
         ledOffTime = 0;
     }
 
-    // Envío de HELLO
-
-    Message msg;
-
-    strcpy(msg.text, "HELLO");
-
-    esp_err_t result =
-        esp_now_send(receiverMac,
-                     (uint8_t *)&msg,
-                     sizeof(msg));
-
-    Serial.print("Sending: ");
-    Serial.println(msg.text);
-
-    if (result != ESP_OK)
+    // 3. Envío de HELLO cada 5 segundos (SIN BLOQUEAR)
+    if (millis() - ultimoEnvio >= INTERVALO_ENVIO)
     {
-        Serial.println("Send failed");
-    }
+        ultimoEnvio = millis(); // Actualizamos el temporizador
 
-    delay(5000);
+        Message msg;
+        strcpy(msg.text, "HELLO");
+
+        esp_err_t result = esp_now_send(receiverMac, (uint8_t *)&msg, sizeof(msg));
+
+        Serial.print("Sending: ");
+        Serial.println(msg.text);
+
+        if (result != ESP_OK)
+        {
+            Serial.println("Send failed");
+        }
+    }
 }
