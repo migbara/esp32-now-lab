@@ -10,6 +10,7 @@
             "includePath": [
                 "/home/migbara/Microcontroladores/esp-now-lab/firmware/esp8266-receiver/include",
                 "/home/migbara/Microcontroladores/esp-now-lab/firmware/esp8266-receiver/src",
+                "/home/migbara/.platformio/packages/framework-arduinoespressif8266/libraries/ESP8266WiFi/src",
                 "/home/migbara/.platformio/packages/framework-arduinoespressif8266/tools/sdk/include",
                 "/home/migbara/.platformio/packages/framework-arduinoespressif8266/cores/esp8266",
                 "/home/migbara/.platformio/packages/toolchain-xtensa/include",
@@ -26,7 +27,6 @@
                 "/home/migbara/.platformio/packages/framework-arduinoespressif8266/libraries/ESP8266SSDP",
                 "/home/migbara/.platformio/packages/framework-arduinoespressif8266/libraries/ESP8266SdFat/src",
                 "/home/migbara/.platformio/packages/framework-arduinoespressif8266/libraries/ESP8266WebServer/src",
-                "/home/migbara/.platformio/packages/framework-arduinoespressif8266/libraries/ESP8266WiFi/src",
                 "/home/migbara/.platformio/packages/framework-arduinoespressif8266/libraries/ESP8266WiFiMesh/src",
                 "/home/migbara/.platformio/packages/framework-arduinoespressif8266/libraries/ESP8266httpUpdate/src",
                 "/home/migbara/.platformio/packages/framework-arduinoespressif8266/libraries/ESP8266mDNS/src",
@@ -59,6 +59,7 @@
                 "path": [
                     "/home/migbara/Microcontroladores/esp-now-lab/firmware/esp8266-receiver/include",
                     "/home/migbara/Microcontroladores/esp-now-lab/firmware/esp8266-receiver/src",
+                    "/home/migbara/.platformio/packages/framework-arduinoespressif8266/libraries/ESP8266WiFi/src",
                     "/home/migbara/.platformio/packages/framework-arduinoespressif8266/tools/sdk/include",
                     "/home/migbara/.platformio/packages/framework-arduinoespressif8266/cores/esp8266",
                     "/home/migbara/.platformio/packages/toolchain-xtensa/include",
@@ -75,7 +76,6 @@
                     "/home/migbara/.platformio/packages/framework-arduinoespressif8266/libraries/ESP8266SSDP",
                     "/home/migbara/.platformio/packages/framework-arduinoespressif8266/libraries/ESP8266SdFat/src",
                     "/home/migbara/.platformio/packages/framework-arduinoespressif8266/libraries/ESP8266WebServer/src",
-                    "/home/migbara/.platformio/packages/framework-arduinoespressif8266/libraries/ESP8266WiFi/src",
                     "/home/migbara/.platformio/packages/framework-arduinoespressif8266/libraries/ESP8266WiFiMesh/src",
                     "/home/migbara/.platformio/packages/framework-arduinoespressif8266/libraries/ESP8266httpUpdate/src",
                     "/home/migbara/.platformio/packages/framework-arduinoespressif8266/libraries/ESP8266mDNS/src",
